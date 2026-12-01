@@ -263,3 +263,27 @@ Test(table_integrity, resize) {
 
 	hashtable_free(table);
 }
+
+Test(large_inputs, large) {
+	HashTable* table = hashtable_create();
+
+	cr_assert(table != NULL, "Table creation failed");
+	FILE* file = fopen("test/input", "r");
+	char* key = malloc(5 * sizeof(char));
+	while (fread(key, sizeof(char), 4, file) != 0) {
+		key[3] = '\0'; // replace the newline
+		int prev_value = hashtable_get_int(table, key);
+		hashtable_insert_int(table, key, prev_value + 1);
+	}
+
+	size_t keys = 0;
+	for (size_t i = 0; i < table->size; i++) {
+		if (table->keys[i] == NULL) {
+			continue;
+		}
+		keys += 1;
+	}
+
+	cr_assert(table->load == keys, "Table did not properly store all values");
+}
+
