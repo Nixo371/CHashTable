@@ -33,7 +33,7 @@ int hashtable_insert(HashTable* hashtable, char* key, void* value) {
 	if (replace == 1) {
 		free(hashtable->keys[hash]);
 	}
-	hashtable->keys[hash] = malloc((key_len + 1) * sizeof(char *));
+	hashtable->keys[hash] = (char*) calloc(key_len + 1, sizeof(char));
 	// hashtable->values[hash] = malloc(1 * sizeof(void *));
 
 	strncpy(hashtable->keys[hash], key, key_len + 1);
