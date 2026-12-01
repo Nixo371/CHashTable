@@ -23,6 +23,7 @@ int hashtable_insert(HashTable* hashtable, char* key, void* value) {
 			// Assume that the user knows what they're doing and just overwrite it
 			// return (-1); // Maybe I need to have error codes in an ENUM?
 			replace = 1;
+			break; // found the one
 		}
 		hash = (hash + 1) % hashtable->size;
 	}
