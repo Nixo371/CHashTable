@@ -5,37 +5,51 @@
 
 // TODO should I make this a "private" function and require a size?
 // The value should be allocated previously, the key will be copied for ease of use with raw strings (hashtable_insert_int(hashtable, "example", 20))
+//
+// Return values
+// 0 -> insert success
+// 1 -> insert success, value overwritten
+// -1 -> error
 int hashtable_insert(HashTable* hashtable, char* key, void* value) {
 	// printf("Inserting into hashtable with key '%s'\n", key);
 	size_t hash = hashtable_hash(key) % hashtable->size;
+	int replace = 0; // 1 means it's replacing an existing value
 	// printf("Hash: %lu\n", hash);
 
 	// Handle conflicts with linear (keep going down the list until find the key or an open spot)
 	while (hashtable->keys[hash] != NULL) {
-		// TODO Check if key is already in table
 		if (strcmp(hashtable->keys[hash], key) == 0) {
 			// TODO what happens if you try to insert and the key is already in the table?
-			// replace? perhaps makes more sense to have this be a separate function?
-			// error?
-			// For now I'll throw an error
-			return (-1); // Maybe I need to have error codes in an ENUM?
+			// Assume that the user knows what they're doing and just overwrite it
+			// return (-1); // Maybe I need to have error codes in an ENUM?
+			replace = 1;
 		}
 		hash = (hash + 1) % hashtable->size;
 	}
 	size_t key_len = strlen(key);
+
+	// If replacing existing value with a new value, free old space to avoid memory leaks
+	if (replace == 1) {
+		free(hashtable->keys[hash]);
+	}
 	hashtable->keys[hash] = malloc((key_len + 1) * sizeof(char *));
 	// hashtable->values[hash] = malloc(1 * sizeof(void *));
 
 	strncpy(hashtable->keys[hash], key, key_len + 1);
+	// TODO since helper functions allocate memory for the value, these values are leaked when overwritten
+	// TODO find a good way to handle this
 	hashtable->values[hash] = value;
 
-	hashtable->load++;
+	// Only increment the load if we're not overwriting an existing value
+	if (replace == 0) {
+		hashtable->load++;
+	}
 	double load_factor = (double)hashtable->load / hashtable->size;
 	if (load_factor > hashtable->max_load_factor) {
 		hashtable_resize(hashtable, hashtable->size * 2);
 	}
 
-	return (0);
+	return (replace);
 }
 
 int hashtable_insert_int(HashTable* hashtable, char* key, int value) {
