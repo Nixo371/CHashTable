@@ -22,7 +22,7 @@ void* hashtable_get(HashTable* hashtable, char* key) {
 int hashtable_get_int(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -35,7 +35,7 @@ int hashtable_get_int(HashTable* hashtable, char* key) {
 unsigned int hashtable_get_uint(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -48,7 +48,7 @@ unsigned int hashtable_get_uint(HashTable* hashtable, char* key) {
 long int hashtable_get_long(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -61,7 +61,7 @@ long int hashtable_get_long(HashTable* hashtable, char* key) {
 unsigned long int hashtable_get_ulong(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -74,7 +74,7 @@ unsigned long int hashtable_get_ulong(HashTable* hashtable, char* key) {
 float hashtable_get_float(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -87,7 +87,7 @@ float hashtable_get_float(HashTable* hashtable, char* key) {
 double hashtable_get_double(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -100,7 +100,7 @@ double hashtable_get_double(HashTable* hashtable, char* key) {
 char hashtable_get_char(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
@@ -113,7 +113,7 @@ char hashtable_get_char(HashTable* hashtable, char* key) {
 char* hashtable_get_str(HashTable* hashtable, char* key) {
 	void* value_ptr = hashtable_get(hashtable, key);
 	if (value_ptr == NULL) {
-		fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
+		// fprintf(stderr, "The key '%s' does not exist in the hashtable", key);
 		// TODO perhaps this needs to end the program, force the user to check that the key exists first or something
 		return (0);
 	}
