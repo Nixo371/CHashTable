@@ -98,6 +98,10 @@ size_t hashtable_hash_ex(char* value, size_t count) {
 	return (hash);
 }
 
+bool hashtable_exists(HashTable* hashtable, char* key) {
+	return (hashtable_get(hashtable, key) != NULL);
+}
+
 void hashtable_print_ints(HashTable* hashtable) {
 	printf("KEY\tVALUE\n");
 	for (size_t i = 0; i < hashtable->size; i++) {

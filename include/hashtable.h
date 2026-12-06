@@ -77,5 +77,6 @@
 	// ------------------
 	// |      MISC      |
 	// ------------------
+	bool hashtable_exists(HashTable* hashtable, char* key);
 	void hashtable_print_ints(HashTable* hashtable);
 #endif
